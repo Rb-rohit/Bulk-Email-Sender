@@ -78,8 +78,6 @@ A full-stack Bulk Email Sender application built using the MERN Stack (MongoDB, 
 
 ## Clone Repository
 
-git clone https://github.com/yourusername/bulk-email-sender.git
-
 cd bulk-email-sender
 
 ---
