@@ -1,24 +1,16 @@
-import {
-  createContext,
-  useContext,
-  useState,
-} from "react";
+import { createContext, useContext, useState } from "react";
 
 const AuthContext = createContext();
 
-export const AuthProvider = ({children,}) => {
-  const [user, setUser] = useState(JSON.parse(localStorage.getItem("user")) || null);
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(
+    JSON.parse(localStorage.getItem("user")) || null,
+  );
 
   const login = (data) => {
-    localStorage.setItem(
-      "token",
-      data.token
-    );
+    localStorage.setItem("token", data.token);
 
-    localStorage.setItem(
-      "user",
-      JSON.stringify(data)
-    );
+    localStorage.setItem("user", JSON.stringify(data));
 
     setUser(data);
   };

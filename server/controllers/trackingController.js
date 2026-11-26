@@ -3,10 +3,7 @@ import Recipient from "../models/Recipient.js";
 
 export const trackOpen = async (req, res) => {
   try {
-    const {
-      campaignId,
-      recipientId,
-    } = req.params;
+    const { campaignId, recipientId } = req.params;
 
     const recipient = await Recipient.findById(recipientId);
 
@@ -15,27 +12,21 @@ export const trackOpen = async (req, res) => {
 
       await recipient.save();
 
-      await Campaign.findByIdAndUpdate(
-        campaignId,
-        {
-          $inc: {
-            opens: 1,
-          },
-        }
-      );
+      await Campaign.findByIdAndUpdate(campaignId, {
+        $inc: {
+          opens: 1,
+        },
+      });
     }
-    
 
-    const pixel =
-      Buffer.from(
-        "R0lGODlhAQABAPAAAP///wAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==",
-        "base64"
-      );
+    const pixel = Buffer.from(
+      "R0lGODlhAQABAPAAAP///wAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==",
+      "base64",
+    );
 
     res.writeHead(200, {
       "Content-Type": "image/gif",
-      "Content-Length":
-        pixel.length,
+      "Content-Length": pixel.length,
     });
 
     res.end(pixel);
@@ -46,7 +37,7 @@ export const trackOpen = async (req, res) => {
 
 export const trackClick = async (req, res) => {
   try {
-    const {campaignId, recipientId,} = req.params;
+    const { campaignId, recipientId } = req.params;
 
     const { url } = req.query;
 
@@ -57,14 +48,11 @@ export const trackClick = async (req, res) => {
 
       await recipient.save();
 
-      await Campaign.findByIdAndUpdate(
-        campaignId,
-        {
-          $inc: {
-            clicks: 1,
-          },
-        }
-      );
+      await Campaign.findByIdAndUpdate(campaignId, {
+        $inc: {
+          clicks: 1,
+        },
+      });
     }
 
     res.redirect(url);
@@ -74,16 +62,16 @@ export const trackClick = async (req, res) => {
 };
 
 export const getTracking = async (req, res) => {
-    try {
-      const campaign = await Campaign.findById(req.params.id);
+  try {
+    const campaign = await Campaign.findById(req.params.id);
 
-      res.json({
-        delivered: campaign.delivered,
-        opens: campaign.opens,
-        clicks: campaign.clicks,
-        bounces: campaign.bounces,
-      });
-    } catch (error) {
-      res.status(500).json({message: error.message,});
-    }
-  };
+    res.json({
+      delivered: campaign.delivered,
+      opens: campaign.opens,
+      clicks: campaign.clicks,
+      bounces: campaign.bounces,
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};

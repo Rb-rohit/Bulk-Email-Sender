@@ -1,4 +1,3 @@
-
 import "./config/env.js";
 
 import express from "express";
@@ -9,7 +8,6 @@ import authRoutes from "./routes/authRoutes.js";
 import campaignRoutes from "./routes/campaignRoutes.js";
 import recipientRoutes from "./routes/recipientRoutes.js";
 import trackingRoutes from "./routes/trackingRoutes.js";
-
 
 console.log("EMAIL:", process.env.EMAIL);
 console.log("APP_PASSWORD:", process.env.APP_PASSWORD?.length);
@@ -23,12 +21,12 @@ app.use(cors());
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.json({message: "Bulk Email Sender API Running"});
+  res.json({ message: "Bulk Email Sender API Running" });
 });
 app.use("/api/auth", authRoutes);
-app.use("/api/campaigns",campaignRoutes);
-app.use("/api/recipients",recipientRoutes);
-app.use("/api/tracking",trackingRoutes);
+app.use("/api/campaigns", campaignRoutes);
+app.use("/api/recipients", recipientRoutes);
+app.use("/api/tracking", trackingRoutes);
 
 const PORT = process.env.PORT || 5000;
 

@@ -8,9 +8,7 @@ import {
   sendCampaign,
 } from "../controllers/campaignController.js";
 
-import {protect} from "../middleware/authMiddleware.js";
-
-
+import { protect } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 

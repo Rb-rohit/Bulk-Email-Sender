@@ -13,11 +13,11 @@ export const EmailProvider = ({ children }) => {
   });
 
   const [tracking, setTracking] = useState({
-  delivered: 0,
-  opens: 0,
-  clicks: 0,
-  bounces: 0,
-});
+    delivered: 0,
+    opens: 0,
+    clicks: 0,
+    bounces: 0,
+  });
 
   return (
     <EmailContext.Provider

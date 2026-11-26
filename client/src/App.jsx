@@ -14,7 +14,6 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-
         <Route path="/" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 
@@ -24,10 +23,9 @@ function App() {
             <Route path="preview" element={<PreviewPage />} />
             <Route path="send" element={<SendPage />} />
             <Route path="tracking" element={<TrackingPage />} />
-            <Route path="history" element={<CampaignHistoryPage />}/>
+            <Route path="history" element={<CampaignHistoryPage />} />
           </Route>
         </Route>
-
       </Routes>
     </BrowserRouter>
   );

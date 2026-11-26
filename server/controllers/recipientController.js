@@ -8,7 +8,7 @@ export const uploadCSV = async (req, res) => {
     console.log("FILE:", req.file);
 
     if (!req.file) {
-      return res.status(400).json({message: "No file uploaded",});
+      return res.status(400).json({ message: "No file uploaded" });
     }
 
     console.log("Path:", req.file.path);
@@ -25,13 +25,13 @@ export const uploadCSV = async (req, res) => {
         const name = row.name || row.Name;
         const company = row.company || row.Company;
 
-        console.log({email, name, company,});
-        
+        console.log({ email, name, company });
+
         if (!email || !email.trim()) {
           console.log("SKIPPED ROW:", row);
           return;
         }
-          
+
         recipients.push({
           email: email.trim(),
           name: name?.trim() || "",
@@ -39,7 +39,7 @@ export const uploadCSV = async (req, res) => {
         });
       })
       .on("end", async () => {
-        try{
+        try {
           console.log("FINAL RECIPIENTS:", recipients);
           console.log("TOTAL:", recipients.length);
 
@@ -50,29 +50,27 @@ export const uploadCSV = async (req, res) => {
             count: saved.length,
             recipients: saved,
           });
-        } catch(error) {
+        } catch (error) {
           console.error("INSERT ERROR:", error);
 
-          res.status(500).json({message: error.message,});
+          res.status(500).json({ message: error.message });
         }
       });
   } catch (error) {
     console.error(error);
 
-    res.status(500).json({message: error.message,});
+    res.status(500).json({ message: error.message });
   }
 };
 
 export const getRecipients = async (req, res) => {
-    try {
-      const recipients =
-        await Recipient.find({
-          campaignId:
-            req.params.campaignId,
-        });
+  try {
+    const recipients = await Recipient.find({
+      campaignId: req.params.campaignId,
+    });
 
-      res.json(recipients);
-    } catch (error) {
-      res.status(500).json({message: error.message,});
-    }
-  };
+    res.json(recipients);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};

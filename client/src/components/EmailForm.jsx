@@ -1,15 +1,10 @@
 import { useNavigate } from "react-router-dom";
 
-export default function EmailForm({
-  emailData,
-  setEmailData,
-}) {
-    const navigate = useNavigate();
+export default function EmailForm({ emailData, setEmailData }) {
+  const navigate = useNavigate();
   return (
     <div className="bg-zinc-900 p-5 rounded-xl">
-      <h2 className="mb-4 text-lime-400">
-        Email Content
-      </h2>
+      <h2 className="mb-4 text-lime-400">Email Content</h2>
 
       <div className="grid grid-cols-2 gap-4">
         <div>
@@ -73,11 +68,11 @@ export default function EmailForm({
         />
 
         <button
-        onClick={() => navigate("/dashboard/preview")}
-        className="w-full bg-lime-400 text-black py-3 rounded-lg mt-4"
-      >
-        Preview Before Sending →
-      </button>
+          onClick={() => navigate("/dashboard/preview")}
+          className="w-full bg-lime-400 text-black py-3 rounded-lg mt-4"
+        >
+          Preview Before Sending →
+        </button>
       </div>
     </div>
   );

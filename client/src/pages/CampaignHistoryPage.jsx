@@ -1,7 +1,4 @@
-import {
-  useEffect,
-  useState,
-} from "react";
+import { useEffect, useState } from "react";
 
 import axios from "axios";
 
@@ -16,14 +13,11 @@ export default function CampaignHistoryPage() {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await axios.get(
-        "http://localhost:5000/api/campaigns",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const res = await axios.get("http://localhost:5000/api/campaigns", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       setCampaigns(res.data);
     } catch (error) {
@@ -54,7 +48,10 @@ export default function CampaignHistoryPage() {
 
           <tbody className="divide-y divide-zinc-800/50 text-sm">
             {campaigns.map((campaign) => (
-              <tr key={campaign._id} className="hover:bg-zinc-800/30 transition-colors">
+              <tr
+                key={campaign._id}
+                className="hover:bg-zinc-800/30 transition-colors"
+              >
                 <td className="py-3 pr-4 font-medium text-zinc-100">
                   {campaign.subject}
                 </td>
@@ -70,6 +67,5 @@ export default function CampaignHistoryPage() {
         </table>
       </div>
     </div>
-
   );
 }

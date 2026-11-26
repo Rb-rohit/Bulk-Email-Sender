@@ -33,10 +33,7 @@ const recipientSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
-  }
+  },
 );
 
-export default mongoose.model(
-  "Recipient",
-  recipientSchema
-);
+export default mongoose.model("Recipient", recipientSchema);

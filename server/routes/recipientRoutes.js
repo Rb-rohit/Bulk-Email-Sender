@@ -2,7 +2,10 @@ import express from "express";
 
 import upload from "../middleware/uploadMiddleware.js";
 
-import {uploadCSV, getRecipients} from "../controllers/recipientController.js";
+import {
+  uploadCSV,
+  getRecipients,
+} from "../controllers/recipientController.js";
 
 const router = express.Router();
 
